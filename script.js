@@ -21,6 +21,7 @@ function listar() {
         .then(usuarios => {
             // 3. E depois mostra os dados no console()
             const conteiner = document.getElementById("container_dados")
+            conteiner.innerHTML = "";
             usuarios.forEach(user => {
 
                 conteiner.innerHTML += `
@@ -36,8 +37,45 @@ function listar() {
         });
     }
 
+function buscar() {
 
+    const cep = document.getElementById("cep").value;
 
+    const container = document.getElementById("container_cep");
+    container.innerHTML = "";
+
+    fetch("https://jsonplaceholder.typicode.com/users")
+        .then(res => res.json())
+        .then(users => {
+
+            const user = users.find(u =>
+                u.address.zipcode === cep
+            );
+
+            if (!user) {
+                container.innerHTML = `
+                    <p style="color:red;">
+                        CEP não encontrado
+                    </p>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <p>Cidade:${user.address.city}</p>
+                <p>CEP: ${user.address.zipcode}</p>
+                <p>Rua: ${user.address.street}</p>
+                <p>Endereço: ${user.address.suite}</p>
+            `;
+        })
+        .catch(() => {
+            container.innerHTML = `
+                <p style="color:red;">
+                    Erro ao buscar dados
+                </p>
+            `;
+        });
+}
 
 
 
